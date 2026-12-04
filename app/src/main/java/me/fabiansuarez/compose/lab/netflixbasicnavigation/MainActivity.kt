@@ -8,7 +8,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.NetflixRoutes
+import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.Home
+import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.Login
+import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.RegisterStep1
+import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.RegisterStep2
+import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.navigation.RegisterStep3
 import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.screen.HomeScreen
 import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.screen.LoginScreen
 import me.fabiansuarez.compose.lab.netflixbasicnavigation.ui.screen.RegisterScreen
@@ -28,60 +32,60 @@ class MainActivity : ComponentActivity() {
                 // Shared ViewModel for the entire registration flow
                 val registrationViewModel: RegistrationViewModel = viewModel()
                 
-                NavHost(navController = navController, startDestination = NetflixRoutes.LOGIN) {
-                    composable(NetflixRoutes.LOGIN) {
+                NavHost(navController = navController, startDestination = Login) {
+                    composable<Login> {
                         LoginScreen(
                             onLoginClick = {
-                                navController.navigate(NetflixRoutes.HOME) {
-                                    popUpTo(NetflixRoutes.LOGIN) { inclusive = true }
+                                navController.navigate(Home) {
+                                    popUpTo<Login> { inclusive = true }
                                 }
                             },
                             onRegisterClick = {
-                                navController.navigate(NetflixRoutes.REGISTER_STEP1)
+                                navController.navigate(RegisterStep1)
                             }
                         )
                     }
-                    composable(NetflixRoutes.REGISTER_STEP1) {
+                    composable<RegisterStep1> {
                         RegisterScreen(
                             viewModel = registrationViewModel,
                             onBackClick = {
                                 navController.popBackStack()
                             },
                             onNextClick = {
-                                navController.navigate(NetflixRoutes.REGISTER_STEP2)
+                                navController.navigate(RegisterStep2)
                             },
                             onLoginClick = {
-                                navController.navigate(NetflixRoutes.LOGIN) {
-                                    popUpTo(NetflixRoutes.LOGIN) { inclusive = true }
+                                navController.navigate(Login) {
+                                    popUpTo<Login> { inclusive = true }
                                 }
                             }
                         )
                     }
-                    composable(NetflixRoutes.REGISTER_STEP2) {
+                    composable<RegisterStep2> {
                         RegisterStep2Screen(
                             viewModel = registrationViewModel,
                             onBackClick = {
                                 navController.popBackStack()
                             },
                             onNextClick = {
-                                navController.navigate(NetflixRoutes.REGISTER_STEP3)
+                                navController.navigate(RegisterStep3)
                             }
                         )
                     }
-                    composable(NetflixRoutes.REGISTER_STEP3) {
+                    composable<RegisterStep3> {
                         RegisterStep3Screen(
                             viewModel = registrationViewModel,
                             onBackClick = {
                                 navController.popBackStack()
                             },
                             onNextClick = {
-                                navController.navigate(NetflixRoutes.HOME) {
-                                    popUpTo(NetflixRoutes.LOGIN) { inclusive = true }
+                                navController.navigate(Home) {
+                                    popUpTo<Login> { inclusive = true }
                                 }
                             }
                         )
                     }
-                    composable(NetflixRoutes.HOME) {
+                    composable<Home> {
                         HomeScreen()
                     }
                 }
